@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Pacifico', cursive;
+    background: linear-gradient(135deg, #ffd6e7, #ff9ecf, #ffc3a0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 0.8s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.heart {
+    font-size: 120px;
+    cursor: pointer;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+button {
+    padding: 12px 30px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    font-size: 20px;
+    cursor: pointer;
+    background-color: #ff4d88;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#yesScreen {
+    font-size: 28px;
+    color: #fff;
+}
+
+.floating {
+    position: absolute;
+    font-size: 25px;
+    animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- First Screen -->
+<div id="startScreen" class="screen">
+    <div class="heart" onclick="openHeart()">❤️</div>
+</div>
+
+<!-- Question Screen -->
+<div id="questionScreen" class="screen hidden">
+    <h1>Saina, will you be my Valentine?</h1>
+    <div>
+        <button onclick="yesClicked()">Yes</button>
+        <button id="noBtn" onmouseover="moveNo()">No</button>
+    </div>
+</div>
+
+<!-- Yes Screen -->
+<div id="yesScreen" class="screen hidden">
+    <h1>You just made my heart the happiest 💖</h1>
+</div>
+
+<script>
+function openHeart() {
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("questionScreen").classList.remove("hidden");
+}
+
+function yesClicked() {
+    document.getElementById("questionScreen").classList.add("hidden");
+    document.getElementById("yesScreen").classList.remove("hidden");
+
+    for (let i = 0; i < 40; i++) {
+        let element = document.createElement("div");
+        element.classList.add("floating");
+        let emojis = ["💖","💘","💝","🐶","🐱"];
+        element.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+        element.style.left = Math.random()*100 + "vw";
+        element.style.fontSize = (20 + Math.random()*30) + "px";
+        element.style.animationDuration = (2 + Math.random()*3) + "s";
+        document.body.appendChild(element);
+    }
+}
+
+function moveNo() {
+    let noBtn = document.getElementById("noBtn");
+    let x = Math.random() * window.innerWidth - 100;
+    let y = Math.random() * window.innerHeight - 50;
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
